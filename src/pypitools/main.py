@@ -1,6 +1,7 @@
 """
 main entry point to the program
 """
+
 import os
 import shutil
 
@@ -43,9 +44,7 @@ def install_from_local() -> None:
     args = []
     if ConfigData.use_sudo:
         args.extend(["sudo", "-H"])
-    args.extend(
-        [ConfigData.pip, "install", "--quiet", "--upgrade", new_file]
-    )
+    args.extend([ConfigData.pip, "install", "--quiet", "--upgrade", new_file])
     if ConfigData.pip_quiet:
         args.extend(["--quiet"])
     if ConfigData.install_in_user_folder:
@@ -193,7 +192,6 @@ def bump() -> None:
     - upload to pypi
     """
     check_if_needed()
-
 
 
 @register_main(

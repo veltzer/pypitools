@@ -34,9 +34,7 @@ def check_call_collect(args: list[str]) -> tuple[str, str]:
             print(res_stdout.decode(), end="", file=sys.stdout)
             print(res_stderr.decode(), end="", file=sys.stderr)
             all_args = " ".join(args)
-            raise ValueError(
-                f"exit code from [{all_args}] was [{process.returncode}]"
-            )
+            raise ValueError(f"exit code from [{all_args}] was [{process.returncode}]")
         if ConfigOutput.suppress_warnings:
             if before is None:
                 del os.environ[PYTHONWARNINGS]

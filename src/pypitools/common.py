@@ -1,6 +1,7 @@
 """
 This is common pypitools functionality
 """
+
 import sys
 
 from pypitools.configs import ConfigData, RegisterMethod, UploadMethod
@@ -122,9 +123,7 @@ def register_by_setup() -> None:
     """
     register via setup.py register
     """
-    check_call_collect(
-        [ConfigData.python, "setup.py", "register", "-r", "pypi"]
-    )
+    check_call_collect([ConfigData.python, "setup.py", "register", "-r", "pypi"])
 
 
 def register_by_twine() -> None:
